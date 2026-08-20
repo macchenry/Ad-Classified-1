@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #3db83a;
+  --color-brand-primary-hover: #349931;
+  --color-brand-orange: #fd9727;
+  --color-brand-orange-hover: #e28522;
+  --color-brand-bg: #f2f4f8;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-slate-800 antialiased;
+  }
+}
