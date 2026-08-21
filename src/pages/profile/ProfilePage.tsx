@@ -106,7 +106,7 @@ export const ProfilePage = () => {
             </div>
             <h2 className="text-lg font-bold text-slate-800 leading-tight flex items-center justify-center gap-1">
               {user.name}
-              {user.isVerified && <BadgeCheck size={18} className="text-blue-500 flex-shrink-0" title="Verified ID" />}
+              {user.isVerified && <BadgeCheck size={18} className="text-blue-500 flex-shrink-0" aria-label="Verified ID" />}
             </h2>
             <p className="text-xs text-slate-500 mt-1">Member since {formatDate(user.joinedAt)}</p>
             {user.rating && (

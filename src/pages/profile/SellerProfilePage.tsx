@@ -60,7 +60,7 @@ export const SellerProfilePage = () => {
             </div>
             <h1 className="text-xl font-bold text-slate-900 leading-tight flex items-center justify-center gap-1">
               {seller.name}
-              {seller.isVerified && <BadgeCheck size={20} className="text-blue-500 flex-shrink-0" title="Verified ID" />}
+              {seller.isVerified && <BadgeCheck size={20} className="text-blue-500 flex-shrink-0" aria-label="Verified ID" />}
             </h1>
             
             <div className="flex items-center justify-center gap-1 mt-1 text-sm text-slate-500">
@@ -85,15 +85,25 @@ export const SellerProfilePage = () => {
             </div>
 
             <div className="pt-4 border-t border-slate-100 space-y-3">
-              <Button 
-                fullWidth 
-                variant={showPhone ? "outline" : "primary"}
-                onClick={() => setShowPhone(true)}
-                className="flex items-center justify-center gap-2"
-              >
-                <Phone size={18} />
-                <span className="font-bold tracking-wide">{getMaskedPhone(seller.phone)}</span>
-              </Button>
+              {showPhone ? (
+                <a
+                  href={`tel:${seller.phone?.replace(/\s+/g, '')}`}
+                  className="w-full flex items-center justify-center gap-2 border-2 border-brand-primary text-brand-primary hover:bg-brand-primary/10 rounded-md font-medium h-11 px-6 transition-colors"
+                >
+                  <Phone size={18} />
+                  <span className="font-bold tracking-wide">{seller.phone}</span>
+                </a>
+              ) : (
+                <Button 
+                  fullWidth 
+                  variant="primary"
+                  onClick={() => setShowPhone(true)}
+                  className="flex items-center justify-center gap-2"
+                >
+                  <Phone size={18} />
+                  <span className="font-bold tracking-wide">{getMaskedPhone(seller.phone)}</span>
+                </Button>
+              )}
               
               <Link to={`/messages?to=${seller.id}`} className="block">
                 <Button fullWidth variant="secondary" className="flex items-center justify-center gap-2">

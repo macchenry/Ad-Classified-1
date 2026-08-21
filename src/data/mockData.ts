@@ -119,6 +119,7 @@ export const mockAdverts: Advert[] = [
       'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&q=80&w=600&h=400',
       'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&q=80&w=600&h=400'
     ],
+    videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
     sellerId: 'u1',
     status: 'active',
     condition: 'Used',
@@ -211,5 +212,41 @@ export const mockAdverts: Advert[] = [
       Brand: 'Sony',
       Type: 'Console'
     }
+  }
+];
+
+export const mockMessages: import('../types').ChatMessage[] = [
+  {
+    id: 'm1',
+    conversationId: 'c1',
+    senderId: 'u1', // Kwesi
+    text: 'Hello, is the iPhone 13 Pro Max still available?',
+    createdAt: '2023-11-01T10:00:00Z',
+    isRead: true,
+  },
+  {
+    id: 'm2',
+    conversationId: 'c1',
+    senderId: 'u2', // Ama
+    text: 'Yes it is! Are you located in Accra?',
+    createdAt: '2023-11-01T10:05:00Z',
+    isRead: true,
+  }
+];
+
+export const mockConversations: import('../types').Conversation[] = [
+  {
+    id: 'c1',
+    participants: ['u1', 'u2'],
+    lastMessage: {
+      id: 'm2',
+      conversationId: 'c1',
+      senderId: 'u2',
+      text: 'Yes it is! Are you located in Accra?',
+      createdAt: '2023-11-01T10:05:00Z',
+      isRead: true,
+    },
+    unreadCount: 0,
+    updatedAt: '2023-11-01T10:05:00Z',
   }
 ];

@@ -36,6 +36,23 @@ export interface Review {
   createdAt: string;
 }
 
+export interface ChatMessage {
+  id: string;
+  conversationId: string;
+  senderId: string;
+  text: string;
+  createdAt: string;
+  isRead: boolean;
+}
+
+export interface Conversation {
+  id: string;
+  participants: string[];
+  lastMessage?: ChatMessage;
+  unreadCount: number;
+  updatedAt: string;
+}
+
 export interface Advert {
   id: string;
   title: string;
@@ -47,6 +64,7 @@ export interface Advert {
   subcategoryId?: string;
   location: Location;
   images: string[];
+  videoUrl?: string;
   sellerId: string;
   status: 'active' | 'pending' | 'sold' | 'declined';
   condition: 'Brand New' | 'Used' | 'Refurbished';
